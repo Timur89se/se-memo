@@ -19,7 +19,6 @@
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { margin: 0; padding: 12px; background: var(--bg); color: var(--text); }
 
-    /* Верхний переключатель режимов (Анкета / Списки СЗ) */
     .mode-switch {
       display: flex; gap: 6px; background: var(--sec-bg); padding: 4px;
       border-radius: 12px; margin-bottom: 12px;
@@ -56,7 +55,6 @@
     .date-row { display: flex; flex-direction: column; gap: 10px; }
     .date-label { font-size: 13px; font-weight: 600; color: var(--hint); margin-bottom: 4px; }
 
-    /* Карусель Месяц + Год */
     .period-block { background: var(--bg); border-radius: 12px; padding: 12px; margin-bottom: 10px; border: 1px solid rgba(128,128,128,0.18); }
     .period-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .period-title { font-size: 12.5px; font-weight: 700; color: var(--hint); text-transform: uppercase; }
@@ -91,10 +89,10 @@
     }
     .file-name { margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--btn); word-break: break-all; }
     .err-msg { color: var(--danger); font-size: 13.5px; margin-top: 8px; font-weight: 600; display: none; }
-    .nav-bar { display: flex; gap: 8px; margin-top: 12px; }
+    .nav-bar { display: flex; gap: 8px; margin-top: 10px; }
     .btn {
       flex: 1; padding: 12px 14px; border: none; border-radius: 11px;
-      font-size: 14.5px; font-weight: 600; cursor: pointer; text-align: center;
+      font-size: 14px; font-weight: 600; cursor: pointer; text-align: center;
     }
     .btn-primary { background: var(--btn); color: var(--btn-text); }
     .btn-secondary { background: var(--sec-bg); color: var(--text); border: 1px solid rgba(128,128,128,0.25); }
@@ -102,7 +100,6 @@
     .btn-reject { background: var(--danger); color: #ffffff; }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    /* Отображение текста служебки блоками с отступами */
     .qa-block { margin-bottom: 12px; }
     .qa-block:last-child { margin-bottom: 0; }
     .qa-q { font-size: 13px; font-weight: 700; color: var(--hint); margin-bottom: 3px; }
@@ -116,7 +113,6 @@
     }
     .memo-text-box a { color: var(--btn); font-weight: 700; text-decoration: none; }
 
-    /* Вкладки разделов СЗ */
     .top-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 12px; }
     .tab-btn {
       padding: 9px 8px; border-radius: 10px; border: 1px solid rgba(128,128,128,0.22);
@@ -126,7 +122,7 @@
 
     .memo-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
     .memo-num { font-size: 15.5px; font-weight: 800; }
-    .memo-meta { font-size: 12px; color: var(--hint); margin-top: 2px; }
+    .memo-meta { font-size: 12px; color: var(--hint); margin-top: 2px; line-height: 1.35; }
     .badges-col { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
     .badge { padding: 4px 8px; border-radius: 7px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
     .badge-wait { background: #fff3cd; color: #856404; }
@@ -180,7 +176,7 @@
     for (let y = NOW_YEAR - 2; y <= NOW_YEAR + 5; y++) YEARS_LIST.push(y);
 
     const state = {
-      mode: 'form', // 'form' | 'approve'
+      mode: 'form',
       chatId: '',
       userName: '',
       permissions: { isApprover: false, canRequestAccounting: false, canPayCash: false },
@@ -204,10 +200,6 @@
       return (n < 0 ? '-' : '') + intPart + ',' + parts[1];
     }
 
-    /**
-     * Перечисление всех месяцев с годами внутри выбранного диапазона:
-     * Например: "Январь 2027, Февраль 2027, Март 2027"
-     */
     function expandMonthYearRange(sM, sY, eM, eY) {
       const startTotal = sY * 12 + sM;
       const endTotal = eY * 12 + eM;
@@ -310,14 +302,14 @@
     }
 
     /* =========================================================
-       ПАНЕЛЬ СПИСКОВ СЗ: СОГЛАСОВАНИЕ, ПО СЧЕТУ, НАЛИЧНЫЕ, АРХИВ
+       ПАНЕЛЬ СПИСКОВ СЗ: СОГЛАСОВАНИЕ, БЕЗНАЛ, НАЛ, АРХИВ
        ========================================================= */
     function formatMemoTextForCard(rawText) {
       const escaped = escapeHtml(rawText || '');
-      // Превращаем ссылки Google Drive в кликабельные ссылки, а вопросы выделяем жирным
       return escaped
         .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank">📎 Открыть файл на Google Диске</a>')
         .replace(/^(▪️ .+)$/gm, '<b>$1</b>')
+        .replace(/^(🤖 .+)$/gm, '<b>$1</b>')
         .replace(/^(📋 .+)$/gm, '<b>$1</b>');
     }
 
@@ -367,12 +359,22 @@
 
           let extraBadges = `<span class="badge ${statusBadgeClass}">${escapeHtml(m.status)}</span>`;
 
+          // Бейджи для БЕЗНАЛА
           if (m.isApproved && m.paymentCategory === 'invoice') {
             extraBadges += m.accountingStatus
               ? `<span class="badge badge-info">📨 ${escapeHtml(m.accountingStatus)}</span>`
               : `<span class="badge badge-wait">⏳ Не отправлено в бухг.</span>`;
+
+            if (m.invoicePayStatus === 'Оплачено') {
+              extraBadges += `<span class="badge badge-ok">🏦 Оплачено</span>`;
+            } else if (m.invoicePayStatus === 'Не оплачено') {
+              extraBadges += `<span class="badge badge-no">🏦 Не оплачено</span>`;
+            } else {
+              extraBadges += `<span class="badge badge-wait">🏦 Ожидает оплаты</span>`;
+            }
           }
 
+          // Бейджи для НАЛА
           if (m.isApproved && m.paymentCategory === 'cash') {
             if (m.cashStatus === 'Оплачено') {
               extraBadges += `<span class="badge badge-ok">💵 Оплачено</span>`;
@@ -383,10 +385,9 @@
             }
           }
 
-          // Кнопки действий строго по правам пользователя
           let actionsHtml = '';
 
-          // 1. Кнопки руководителя (только на несогласованных СЗ и только при наличии права isApprover)
+          // 1. Согласование руководителем
           if (m.isPending && state.permissions.isApprover) {
             actionsHtml += `
               <div class="nav-bar">
@@ -400,7 +401,7 @@
             `;
           }
 
-          // 2. Кнопка запроса в бухгалтерию (в списке "Оплата по счету" ТОЛЬКО при наличии права canRequestAccounting)
+          // 2. Безналичные платежи ("Оплата по счету") — только для пользователей с правом "Право просить бухгалтера оплатить по служебке"
           if (m.isApproved && m.paymentCategory === 'invoice' && state.permissions.canRequestAccounting) {
             if (!m.accountingStatus) {
               actionsHtml += `
@@ -411,9 +412,21 @@
                 </div>
               `;
             }
+            actionsHtml += `
+              <div class="nav-bar">
+                <button class="btn ${m.invoicePayStatus === 'Оплачено' ? 'btn-approve' : 'btn-secondary'}"
+                        onclick="setInvoiceStatus('${escapeJs(m.memoNumber)}', true)" ${isBusy ? 'disabled' : ''}>
+                  ${isBusy ? '⏳...' : '✅ Оплачено'}
+                </button>
+                <button class="btn ${m.invoicePayStatus === 'Не оплачено' ? 'btn-reject' : 'btn-secondary'}"
+                        onclick="setInvoiceStatus('${escapeJs(m.memoNumber)}', false)" ${isBusy ? 'disabled' : ''}>
+                  ${isBusy ? '⏳...' : '❌ Не оплачено'}
+                </button>
+              </div>
+            `;
           }
 
-          // 3. Кнопки статуса оплаты НАЛ (в списке "Оплата наличными" ТОЛЬКО при наличии права canPayCash)
+          // 3. Наличные платежи ("Оплата наличными") — только для пользователей с правом оплаты налом
           if (m.isApproved && m.paymentCategory === 'cash' && state.permissions.canPayCash) {
             actionsHtml += `
               <div class="nav-bar">
@@ -429,12 +442,17 @@
             `;
           }
 
+          const payDateLine = m.paymentDate ? `<br>🗓 <b>Дата оплаты:</b> ${escapeHtml(m.paymentDate)}` : '';
+
           cardsHtml += `
             <div class="card ${isFocused ? 'card-highlight' : ''}">
               <div class="memo-head">
                 <div>
                   <div class="memo-num">№ ${escapeHtml(m.memoNumber)}</div>
-                  <div class="memo-meta">${escapeHtml(m.date)}${m.formattedAmount ? ' • <b>' + escapeHtml(m.formattedAmount) + '</b>' : ''}</div>
+                  <div class="memo-meta">
+                    ${escapeHtml(m.date)}${m.formattedAmount ? ' • <b>' + escapeHtml(m.formattedAmount) + '</b>' : ''}
+                    ${payDateLine}
+                  </div>
                 </div>
                 <div class="badges-col">${extraBadges}</div>
               </div>
@@ -531,8 +549,34 @@
           return;
         }
         const target = state.memos.find(m => m.memoNumber === memoNumber);
+        if (target) target.accountingStatus = res.accountingStatus;
+        render();
+      } catch (err) {
+        state.busyMemo = '';
+        render();
+        showError(err && err.message ? err.message : String(err));
+      }
+    }
+
+    async function setInvoiceStatus(memoNumber, isPaid) {
+      if (state.busyMemo) return;
+      state.busyMemo = memoNumber;
+      render();
+
+      try {
+        const res = await callGasApi('setInvoiceStatus', {
+          payload: { initData: RESOLVED_INIT_DATA, memoNumber: memoNumber, paid: isPaid }
+        });
+        state.busyMemo = '';
+        if (!res || !res.ok) {
+          render();
+          showError(res && res.error ? res.error : 'Не удалось обновить статус оплаты БЕЗНАЛ');
+          return;
+        }
+        const target = state.memos.find(m => m.memoNumber === memoNumber);
         if (target) {
-          target.accountingStatus = res.accountingStatus;
+          target.invoicePayStatus = res.invoicePayStatus;
+          target.paymentDate = res.paymentDate || '';
         }
         render();
       } catch (err) {
@@ -560,6 +604,7 @@
         const target = state.memos.find(m => m.memoNumber === memoNumber);
         if (target) {
           target.cashStatus = res.cashStatus;
+          target.paymentDate = res.paymentDate || '';
         }
         render();
       } catch (err) {
@@ -581,15 +626,16 @@
         return;
       }
 
-      // Экран предварительного просмотра (ответы на новой строке + отступ между блоками)
       if (state.currentIndex >= active.length) {
         state.currentIndex = active.length;
         const currency = getSelectedCurrency(active);
+        let hasAttachedFile = false;
         let blocksHtml = '';
 
         active.forEach(q => {
           if (isCurrencyQuestion(q.title) && currency) return;
           const a = state.answers[q.id];
+          if (a && a.file) hasAttachedFile = true;
           let val = '—';
           if (a) {
             if (a.isNumeric && a.sheetValue !== '' && !isNaN(Number(a.sheetValue))) {
@@ -606,6 +652,10 @@
           `;
         });
 
+        const aiHintHtml = hasAttachedFile
+          ? '<div style="margin-top:12px; padding:10px; border-radius:9px; background:rgba(36,129,204,0.1); font-size:12.5px;">🤖 При отправке Gemini автоматически распознает реквизиты, суммы и НДС из прикрепленного документа.</div>'
+          : '';
+
         root.innerHTML = `
           ${buildTopModeBarHtml()}
           <div class="card">
@@ -613,12 +663,13 @@
             <div class="user-line">Отправитель: ${escapeHtml(state.userName)}</div>
             <h2 class="q-title" style="margin-bottom:14px;">Проверьте служебную записку перед отправкой</h2>
             ${blocksHtml}
+            ${aiHintHtml}
             <div id="errBox" class="err-msg"></div>
           </div>
           <div class="nav-bar">
             <button class="btn btn-secondary" onclick="goBack()" ${state.submitting ? 'disabled' : ''}>⬅️ Назад</button>
             <button class="btn btn-primary" onclick="submitAll()" ${state.submitting ? 'disabled' : ''}>
-              ${state.submitting ? '⏳ Отправка...' : '📨 Отправить в чат'}
+              ${state.submitting ? (hasAttachedFile ? '🤖 Анализ файла и отправка...' : '⏳ Отправка...') : '📨 Отправить в чат'}
             </button>
           </div>
         `;
@@ -673,11 +724,11 @@
         inputHtml = `<input type="date" id="dateSingle" class="date-input" value="${rawSingle}">`;
       } else if (q.fileMode) {
         needNextBtn = Boolean(saved && saved.file);
-        const fName = saved && saved.file ? ('📎 Выбран файл: ' + escapeHtml(saved.file.name)) : 'Нажмите, чтобы выбрать документ или фото (до 15 МБ)';
+        const fName = saved && saved.file ? ('📎 Выбран файл: ' + escapeHtml(saved.file.name)) : 'Нажмите, чтобы выбрать документ или фото (PDF, JPG, PNG — до 15 МБ)';
         inputHtml = `
           <label class="file-box" style="display:block;">
             <input type="file" id="fileInput" style="display:none;" onchange="handleFilePick(event)">
-            <div>📁 Прикрепить файл</div>
+            <div>📁 Прикрепить документ (Gemini распознает реквизиты)</div>
             <div id="fileLabel" class="file-name">${fName}</div>
           </label>
         `;
@@ -842,13 +893,7 @@
           return;
         }
         const expandedMonths = expandMonthYearRange(sM, sY, eM, eY);
-        state.answers[q.id] = {
-          title: q.title,
-          displayValue: expandedMonths,
-          sheetValue: expandedMonths,
-          isNumeric: false,
-          sM, sY, eM, eY
-        };
+        state.answers[q.id] = { title: q.title, displayValue: expandedMonths, sheetValue: expandedMonths, isNumeric: false, sM, sY, eM, eY };
       } else if (q.dateMode === 'month_year_single') {
         const sM = wheelState.start.m, sY = YEARS_LIST[wheelState.start.yIdx];
         const full = `${MONTHS_RU[sM]} ${sY}`;
@@ -971,7 +1016,6 @@
         state.memosLoaded = (state.mode === 'approve') || state.memos.length > 0;
         state.focusMemo = res.focusMemo || '';
 
-        // Подбираем удобную стартовую вкладку в режиме списков по правам пользователя
         if (state.mode === 'approve' && !state.focusMemo) {
           if (state.permissions.isApprover) state.listTab = 'pending';
           else if (state.permissions.canRequestAccounting) state.listTab = 'invoice';
