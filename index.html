@@ -17,7 +17,19 @@
       --danger: #d32f2f;
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; padding: 14px; background: var(--bg); color: var(--text); }
+    body { margin: 0; padding: 12px; background: var(--bg); color: var(--text); }
+
+    /* Верхний переключатель режимов (Анкета / Списки СЗ) */
+    .mode-switch {
+      display: flex; gap: 6px; background: var(--sec-bg); padding: 4px;
+      border-radius: 12px; margin-bottom: 12px;
+    }
+    .mode-btn {
+      flex: 1; padding: 9px 10px; border: none; border-radius: 9px;
+      background: transparent; color: var(--hint); font-size: 13.5px; font-weight: 700; cursor: pointer;
+    }
+    .mode-btn.active { background: var(--bg); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+
     .card { background: var(--sec-bg); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
     .card-highlight { border: 2px solid var(--btn); }
     .step-badge { font-size: 12px; font-weight: 700; color: var(--btn); text-transform: uppercase; letter-spacing: 0.4px; }
@@ -44,13 +56,18 @@
     .date-row { display: flex; flex-direction: column; gap: 10px; }
     .date-label { font-size: 13px; font-weight: 600; color: var(--hint); margin-bottom: 4px; }
 
-    .period-block { background: var(--bg); border-radius: 12px; padding: 12px; margin-bottom: 12px; border: 1px solid rgba(128,128,128,0.18); }
+    /* Карусель Месяц + Год */
+    .period-block { background: var(--bg); border-radius: 12px; padding: 12px; margin-bottom: 10px; border: 1px solid rgba(128,128,128,0.18); }
     .period-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .period-title { font-size: 13px; font-weight: 700; color: var(--hint); text-transform: uppercase; }
+    .period-title { font-size: 12.5px; font-weight: 700; color: var(--hint); text-transform: uppercase; }
     .period-value { font-size: 14px; font-weight: 700; color: var(--btn); }
+    .period-summary {
+      background: rgba(36, 129, 204, 0.1); border-radius: 10px; padding: 10px 12px;
+      font-size: 13.5px; line-height: 1.4; color: var(--text); margin-top: 4px;
+    }
     .wheel-pair { display: flex; gap: 10px; position: relative; }
     .wheel-wrap { flex: 1; position: relative; height: 132px; overflow: hidden; border-radius: 10px; background: var(--sec-bg); }
-    .wheel-wrap.year-col { flex: 0 0 105px; }
+    .wheel-wrap.year-col { flex: 0 0 100px; }
     .wheel-highlight {
       position: absolute; top: 44px; left: 6px; right: 6px; height: 44px;
       border-radius: 8px; background: rgba(36, 129, 204, 0.14); border: 1.5px solid var(--btn);
@@ -64,7 +81,7 @@
     .wheel-list::-webkit-scrollbar { display: none; }
     .wheel-item {
       height: 44px; line-height: 44px; text-align: center; font-size: 15px; font-weight: 500;
-      color: var(--hint); scroll-snap-align: center; cursor: pointer; user-select: none; transition: color 0.15s, font-weight 0.15s;
+      color: var(--hint); scroll-snap-align: center; cursor: pointer; user-select: none;
     }
     .wheel-item.active { color: var(--text); font-weight: 700; font-size: 16px; }
 
@@ -74,10 +91,10 @@
     }
     .file-name { margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--btn); word-break: break-all; }
     .err-msg { color: var(--danger); font-size: 13.5px; margin-top: 8px; font-weight: 600; display: none; }
-    .nav-bar { display: flex; gap: 10px; margin-top: 12px; }
+    .nav-bar { display: flex; gap: 8px; margin-top: 12px; }
     .btn {
-      flex: 1; padding: 13px 14px; border: none; border-radius: 11px;
-      font-size: 15px; font-weight: 600; cursor: pointer; text-align: center;
+      flex: 1; padding: 12px 14px; border: none; border-radius: 11px;
+      font-size: 14.5px; font-weight: 600; cursor: pointer; text-align: center;
     }
     .btn-primary { background: var(--btn); color: var(--btn-text); }
     .btn-secondary { background: var(--sec-bg); color: var(--text); border: 1px solid rgba(128,128,128,0.25); }
@@ -85,25 +102,37 @@
     .btn-reject { background: var(--danger); color: #ffffff; }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    .preview-item { padding: 8px 0; border-bottom: 1px solid rgba(128,128,128,0.14); }
-    .preview-item:last-child { border-bottom: none; }
-    .preview-q { font-size: 12.5px; color: var(--hint); margin-bottom: 2px; }
-    .preview-a { font-size: 15px; font-weight: 600; word-break: break-word; }
-    .preview-a a { color: var(--btn); text-decoration: none; font-weight: 700; }
+    /* Отображение текста служебки блоками с отступами */
+    .qa-block { margin-bottom: 12px; }
+    .qa-block:last-child { margin-bottom: 0; }
+    .qa-q { font-size: 13px; font-weight: 700; color: var(--hint); margin-bottom: 3px; }
+    .qa-a { font-size: 15px; font-weight: 600; line-height: 1.4; word-break: break-word; white-space: pre-wrap; }
+    .qa-a a { color: var(--btn); text-decoration: none; font-weight: 700; }
 
-    .top-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+    .memo-text-box {
+      background: var(--bg); border-radius: 11px; padding: 12px;
+      font-size: 14px; line-height: 1.45; white-space: pre-wrap; word-break: break-word;
+      border: 1px solid rgba(128,128,128,0.15);
+    }
+    .memo-text-box a { color: var(--btn); font-weight: 700; text-decoration: none; }
+
+    /* Вкладки разделов СЗ */
+    .top-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 12px; }
     .tab-btn {
-      flex: 1; padding: 10px; border-radius: 10px; border: 1px solid rgba(128,128,128,0.25);
-      background: var(--sec-bg); color: var(--text); font-size: 13.5px; font-weight: 600; cursor: pointer;
+      padding: 9px 8px; border-radius: 10px; border: 1px solid rgba(128,128,128,0.22);
+      background: var(--sec-bg); color: var(--text); font-size: 12.5px; font-weight: 700; cursor: pointer;
     }
     .tab-btn.active { background: var(--btn); color: var(--btn-text); border-color: var(--btn); }
-    .memo-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; gap: 8px; }
-    .memo-num { font-size: 16px; font-weight: 800; }
-    .memo-meta { font-size: 12.5px; color: var(--hint); margin-top: 2px; }
-    .badge { padding: 4px 9px; border-radius: 8px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+
+    .memo-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
+    .memo-num { font-size: 15.5px; font-weight: 800; }
+    .memo-meta { font-size: 12px; color: var(--hint); margin-top: 2px; }
+    .badges-col { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+    .badge { padding: 4px 8px; border-radius: 7px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
     .badge-wait { background: #fff3cd; color: #856404; }
     .badge-ok { background: #d4edda; color: #155724; }
     .badge-no { background: #f8d7da; color: #721c24; }
+    .badge-info { background: #e3f2fd; color: #0d47a1; }
 
     .center-box { text-align: center; padding: 38px 16px; }
     .spinner {
@@ -133,7 +162,6 @@
     const FALLBACK_MODE = urlParams.get('mode') || '';
     const RESOLVED_INIT_DATA = (tg && tg.initData) ? tg.initData : '';
 
-    // Универсальный запрос к Google Apps Script (text/plain избегает CORS preflight блокировки)
     async function callGasApi(apiAction, bodyObj) {
       const response = await fetch(GAS_API_URL, {
         method: 'POST',
@@ -152,18 +180,19 @@
     for (let y = NOW_YEAR - 2; y <= NOW_YEAR + 5; y++) YEARS_LIST.push(y);
 
     const state = {
-      mode: 'form',
+      mode: 'form', // 'form' | 'approve'
       chatId: '',
       userName: '',
-      isApprover: false,
+      permissions: { isApprover: false, canRequestAccounting: false, canPayCash: false },
       flow: [],
       answers: {},
       currentIndex: 0,
       submitting: false,
       memos: [],
+      memosLoaded: false,
       focusMemo: '',
-      approveTab: 'pending',
-      decidingMemo: ''
+      listTab: 'pending', // 'pending' | 'invoice' | 'cash' | 'archive'
+      busyMemo: ''
     };
 
     function formatMoneyRu(num) {
@@ -173,6 +202,24 @@
       const parts = fixed.split('.');
       const intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
       return (n < 0 ? '-' : '') + intPart + ',' + parts[1];
+    }
+
+    /**
+     * Перечисление всех месяцев с годами внутри выбранного диапазона:
+     * Например: "Январь 2027, Февраль 2027, Март 2027"
+     */
+    function expandMonthYearRange(sM, sY, eM, eY) {
+      const startTotal = sY * 12 + sM;
+      const endTotal = eY * 12 + eM;
+      if (endTotal < startTotal) return '⚠️ Конец раньше начала';
+      const months = [];
+      const limit = Math.min(endTotal, startTotal + 60);
+      for (let cur = startTotal; cur <= limit; cur++) {
+        const y = Math.floor(cur / 12);
+        const m = cur % 12;
+        months.push(MONTHS_RU[m] + ' ' + y);
+      }
+      return months.join(', ');
     }
 
     function isCurrencyQuestion(title) {
@@ -234,56 +281,115 @@
       if (el) { el.textContent = msg; el.style.display = 'block'; }
     }
 
+    function buildTopModeBarHtml() {
+      return `
+        <div class="mode-switch">
+          <button type="button" class="mode-btn ${state.mode === 'form' ? 'active' : ''}" onclick="switchMainMode('form')">
+            📝 Создать СЗ
+          </button>
+          <button type="button" class="mode-btn ${state.mode === 'approve' ? 'active' : ''}" onclick="switchMainMode('approve')">
+            📋 Списки и оплаты
+          </button>
+        </div>
+      `;
+    }
+
+    function switchMainMode(newMode) {
+      if (state.mode === newMode) return;
+      state.mode = newMode;
+      if (newMode === 'approve' && !state.memosLoaded) {
+        refreshMemosList();
+        return;
+      }
+      render();
+    }
+
     function render() {
-      if (state.mode === 'approve') renderApprovalPanel();
+      if (state.mode === 'approve') renderListsPanel();
       else renderSurveyForm();
     }
 
-    function renderApprovalPanel() {
-      const root = document.getElementById('app');
-      const pending = state.memos.filter(m => m.isPending);
-      const history = state.memos.filter(m => !m.isPending);
-      const list = state.approveTab === 'pending' ? pending : history;
+    /* =========================================================
+       ПАНЕЛЬ СПИСКОВ СЗ: СОГЛАСОВАНИЕ, ПО СЧЕТУ, НАЛИЧНЫЕ, АРХИВ
+       ========================================================= */
+    function formatMemoTextForCard(rawText) {
+      const escaped = escapeHtml(rawText || '');
+      // Превращаем ссылки Google Drive в кликабельные ссылки, а вопросы выделяем жирным
+      return escaped
+        .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank">📎 Открыть файл на Google Диске</a>')
+        .replace(/^(▪️ .+)$/gm, '<b>$1</b>')
+        .replace(/^(📋 .+)$/gm, '<b>$1</b>');
+    }
 
-      if (state.focusMemo && state.approveTab === 'pending') {
-        list.sort((a, b) => (a.memoNumber === state.focusMemo ? -1 : (b.memoNumber === state.focusMemo ? 1 : 0)));
+    function renderListsPanel() {
+      const root = document.getElementById('app');
+
+      const pendingList = state.memos.filter(m => m.isPending);
+      const invoiceList = state.memos.filter(m => m.isApproved && m.paymentCategory === 'invoice');
+      const cashList = state.memos.filter(m => m.isApproved && m.paymentCategory === 'cash');
+      const archiveList = state.memos.filter(m => !m.isPending);
+
+      let list = [];
+      let emptyTitle = '';
+      if (state.listTab === 'pending') {
+        list = pendingList.slice();
+        emptyTitle = 'Нет служебок, ожидающих согласования';
+        if (state.focusMemo) {
+          list.sort((a, b) => (a.memoNumber === state.focusMemo ? -1 : (b.memoNumber === state.focusMemo ? 1 : 0)));
+        }
+      } else if (state.listTab === 'invoice') {
+        list = invoiceList.slice();
+        emptyTitle = 'Нет согласованных служебок «Оплата по счету»';
+      } else if (state.listTab === 'cash') {
+        list = cashList.slice();
+        emptyTitle = 'Нет согласованных служебок «Оплата наличными»';
+      } else {
+        list = archiveList.slice();
+        emptyTitle = 'Архив служебок пока пуст';
       }
 
       let cardsHtml = '';
       if (list.length === 0) {
         cardsHtml = `
-          <div class="card" style="text-align:center; padding:28px 16px;">
-            <div style="font-size:32px; margin-bottom:8px;">✅</div>
-            <div style="font-weight:700; margin-bottom:4px;">
-              ${state.approveTab === 'pending' ? 'Нет служебок, ожидающих согласования' : 'История согласований пуста'}
-            </div>
-            <div style="font-size:13px; color:var(--hint);">Все актуальные заявки обработаны.</div>
+          <div class="card" style="text-align:center; padding:26px 16px;">
+            <div style="font-size:30px; margin-bottom:8px;">📂</div>
+            <div style="font-weight:700;">${escapeHtml(emptyTitle)}</div>
           </div>
         `;
       } else {
         list.forEach(m => {
           const isFocused = state.focusMemo && m.memoNumber === state.focusMemo;
-          let badgeClass = 'badge-wait';
-          if (m.status === 'Согласовано') badgeClass = 'badge-ok';
-          if (m.status === 'Не согласовано') badgeClass = 'badge-no';
+          const isBusy = state.busyMemo === m.memoNumber;
 
-          let fieldsHtml = '';
-          (m.fields || []).forEach(f => {
-            const valHtml = f.url
-              ? `<a href="${escapeHtml(f.url)}" target="_blank">📎 Открыть прикрепленный файл</a>`
-              : escapeHtml(f.value);
-            fieldsHtml += `
-              <div class="preview-item">
-                <div class="preview-q">${escapeHtml(f.title)}</div>
-                <div class="preview-a">${valHtml}</div>
-              </div>
-            `;
-          });
+          let statusBadgeClass = 'badge-wait';
+          if (m.status === 'Согласовано') statusBadgeClass = 'badge-ok';
+          if (m.status === 'Не согласовано') statusBadgeClass = 'badge-no';
 
-          const isBusy = state.decidingMemo === m.memoNumber;
-          const actionsHtml = m.isPending
-            ? `
-              <div class="nav-bar" style="margin-top:14px;">
+          let extraBadges = `<span class="badge ${statusBadgeClass}">${escapeHtml(m.status)}</span>`;
+
+          if (m.isApproved && m.paymentCategory === 'invoice') {
+            extraBadges += m.accountingStatus
+              ? `<span class="badge badge-info">📨 ${escapeHtml(m.accountingStatus)}</span>`
+              : `<span class="badge badge-wait">⏳ Не отправлено в бухг.</span>`;
+          }
+
+          if (m.isApproved && m.paymentCategory === 'cash') {
+            if (m.cashStatus === 'Оплачено') {
+              extraBadges += `<span class="badge badge-ok">💵 Оплачено</span>`;
+            } else if (m.cashStatus === 'Не оплачено') {
+              extraBadges += `<span class="badge badge-no">💵 Не оплачено</span>`;
+            } else {
+              extraBadges += `<span class="badge badge-wait">💵 Ожидает оплаты НАЛ</span>`;
+            }
+          }
+
+          // Кнопки действий строго по правам пользователя
+          let actionsHtml = '';
+
+          // 1. Кнопки руководителя (только на несогласованных СЗ и только при наличии права isApprover)
+          if (m.isPending && state.permissions.isApprover) {
+            actionsHtml += `
+              <div class="nav-bar">
                 <button class="btn btn-approve" onclick="decideMemo('${escapeJs(m.memoNumber)}', 'yes')" ${isBusy ? 'disabled' : ''}>
                   ${isBusy ? '⏳...' : '✅ Согласовать'}
                 </button>
@@ -291,19 +397,48 @@
                   ${isBusy ? '⏳...' : '❌ Не согласовать'}
                 </button>
               </div>
-            `
-            : `<div style="margin-top:10px; font-size:12.5px; color:var(--hint);">👔 Решение принял: ${escapeHtml(m.approver || '—')}</div>`;
+            `;
+          }
+
+          // 2. Кнопка запроса в бухгалтерию (в списке "Оплата по счету" ТОЛЬКО при наличии права canRequestAccounting)
+          if (m.isApproved && m.paymentCategory === 'invoice' && state.permissions.canRequestAccounting) {
+            if (!m.accountingStatus) {
+              actionsHtml += `
+                <div class="nav-bar">
+                  <button class="btn btn-primary" onclick="requestAccounting('${escapeJs(m.memoNumber)}')" ${isBusy ? 'disabled' : ''}>
+                    ${isBusy ? '⏳ Отправляем в бухгалтерию...' : '📨 Запросить оплатить в бухгалтерии'}
+                  </button>
+                </div>
+              `;
+            }
+          }
+
+          // 3. Кнопки статуса оплаты НАЛ (в списке "Оплата наличными" ТОЛЬКО при наличии права canPayCash)
+          if (m.isApproved && m.paymentCategory === 'cash' && state.permissions.canPayCash) {
+            actionsHtml += `
+              <div class="nav-bar">
+                <button class="btn ${m.cashStatus === 'Оплачено' ? 'btn-approve' : 'btn-secondary'}"
+                        onclick="setCashStatus('${escapeJs(m.memoNumber)}', true)" ${isBusy ? 'disabled' : ''}>
+                  ${isBusy ? '⏳...' : '✅ Оплачено'}
+                </button>
+                <button class="btn ${m.cashStatus === 'Не оплачено' ? 'btn-reject' : 'btn-secondary'}"
+                        onclick="setCashStatus('${escapeJs(m.memoNumber)}', false)" ${isBusy ? 'disabled' : ''}>
+                  ${isBusy ? '⏳...' : '❌ Не оплачено'}
+                </button>
+              </div>
+            `;
+          }
 
           cardsHtml += `
             <div class="card ${isFocused ? 'card-highlight' : ''}">
               <div class="memo-head">
                 <div>
                   <div class="memo-num">№ ${escapeHtml(m.memoNumber)}</div>
-                  <div class="memo-meta">${escapeHtml(m.date)} • ${escapeHtml(m.sender)}</div>
+                  <div class="memo-meta">${escapeHtml(m.date)}${m.formattedAmount ? ' • <b>' + escapeHtml(m.formattedAmount) + '</b>' : ''}</div>
                 </div>
-                <span class="badge ${badgeClass}">${escapeHtml(m.status)}</span>
+                <div class="badges-col">${extraBadges}</div>
               </div>
-              ${fieldsHtml}
+              <div class="memo-text-box">${formatMemoTextForCard(m.memoText)}</div>
               ${actionsHtml}
             </div>
           `;
@@ -311,43 +446,55 @@
       }
 
       root.innerHTML = `
+        ${buildTopModeBarHtml()}
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
           <div>
-            <div class="step-badge">Панель руководителя</div>
-            <div style="font-size:13px; color:var(--hint);">${escapeHtml(state.userName)}</div>
+            <div class="step-badge">Управление СЗ</div>
+            <div style="font-size:12.5px; color:var(--hint);">${escapeHtml(state.userName)}</div>
           </div>
-          <button type="button" class="btn btn-secondary" style="flex:0 0 auto; padding:8px 12px; font-size:13px;" onclick="refreshApprovalList()">🔄 Обновить</button>
+          <button type="button" class="btn btn-secondary" style="flex:0 0 auto; padding:7px 12px; font-size:13px;" onclick="refreshMemosList()">🔄 Обновить</button>
         </div>
+
         <div class="top-tabs">
-          <button class="tab-btn ${state.approveTab === 'pending' ? 'active' : ''}" onclick="switchApproveTab('pending')">
-            ⏳ Ожидают (${pending.length})
+          <button class="tab-btn ${state.listTab === 'pending' ? 'active' : ''}" onclick="switchListTab('pending')">
+            ⏳ На согласовании (${pendingList.length})
           </button>
-          <button class="tab-btn ${state.approveTab === 'history' ? 'active' : ''}" onclick="switchApproveTab('history')">
-            📁 Решенные (${history.length})
+          <button class="tab-btn ${state.listTab === 'invoice' ? 'active' : ''}" onclick="switchListTab('invoice')">
+            🏦 Оплата по счету (${invoiceList.length})
+          </button>
+          <button class="tab-btn ${state.listTab === 'cash' ? 'active' : ''}" onclick="switchListTab('cash')">
+            💵 Оплата наличными (${cashList.length})
+          </button>
+          <button class="tab-btn ${state.listTab === 'archive' ? 'active' : ''}" onclick="switchListTab('archive')">
+            📁 Все / Архив (${archiveList.length})
           </button>
         </div>
+
         <div id="errBox" class="err-msg" style="margin-bottom:10px;"></div>
         ${cardsHtml}
       `;
     }
 
-    function switchApproveTab(tab) { state.approveTab = tab; render(); }
+    function switchListTab(tab) {
+      state.listTab = tab;
+      render();
+    }
 
-    function refreshApprovalList() {
-      document.getElementById('app').innerHTML = '<div class="center-box"><div class="spinner"></div><div>Обновляем список служебок...</div></div>';
+    function refreshMemosList() {
+      document.getElementById('app').innerHTML = '<div class="center-box"><div class="spinner"></div><div>Обновляем списки служебок...</div></div>';
       loadApp(state.chatId, 'approve');
     }
 
     async function decideMemo(memoNumber, decision) {
-      if (state.decidingMemo) return;
-      state.decidingMemo = memoNumber;
+      if (state.busyMemo) return;
+      state.busyMemo = memoNumber;
       render();
 
       try {
         const res = await callGasApi('decideMemo', {
           payload: { initData: RESOLVED_INIT_DATA, chatId: state.chatId, memoNumber: memoNumber, decision: decision }
         });
-        state.decidingMemo = '';
+        state.busyMemo = '';
         if (!res || !res.ok) {
           render();
           showError(res && res.error ? res.error : 'Ошибка сохранения решения');
@@ -356,30 +503,89 @@
         const target = state.memos.find(m => m.memoNumber === memoNumber);
         if (target) {
           target.isPending = false;
+          target.isApproved = (res.status === 'Согласовано');
           target.status = res.status;
-          target.approver = res.approver;
+          if (res.memoText) target.memoText = res.memoText;
         }
         render();
       } catch (err) {
-        state.decidingMemo = '';
+        state.busyMemo = '';
         render();
         showError(err && err.message ? err.message : String(err));
       }
     }
 
+    async function requestAccounting(memoNumber) {
+      if (state.busyMemo) return;
+      state.busyMemo = memoNumber;
+      render();
+
+      try {
+        const res = await callGasApi('requestAccounting', {
+          payload: { initData: RESOLVED_INIT_DATA, memoNumber: memoNumber }
+        });
+        state.busyMemo = '';
+        if (!res || !res.ok) {
+          render();
+          showError(res && res.error ? res.error : 'Не удалось отправить запрос в бухгалтерию');
+          return;
+        }
+        const target = state.memos.find(m => m.memoNumber === memoNumber);
+        if (target) {
+          target.accountingStatus = res.accountingStatus;
+        }
+        render();
+      } catch (err) {
+        state.busyMemo = '';
+        render();
+        showError(err && err.message ? err.message : String(err));
+      }
+    }
+
+    async function setCashStatus(memoNumber, isPaid) {
+      if (state.busyMemo) return;
+      state.busyMemo = memoNumber;
+      render();
+
+      try {
+        const res = await callGasApi('setCashStatus', {
+          payload: { initData: RESOLVED_INIT_DATA, memoNumber: memoNumber, paid: isPaid }
+        });
+        state.busyMemo = '';
+        if (!res || !res.ok) {
+          render();
+          showError(res && res.error ? res.error : 'Не удалось обновить статус оплаты НАЛ');
+          return;
+        }
+        const target = state.memos.find(m => m.memoNumber === memoNumber);
+        if (target) {
+          target.cashStatus = res.cashStatus;
+        }
+        render();
+      } catch (err) {
+        state.busyMemo = '';
+        render();
+        showError(err && err.message ? err.message : String(err));
+      }
+    }
+
+    /* =========================================================
+       ЗАПОЛНЕНИЕ НОВОЙ СЛУЖЕБНОЙ ЗАПИСКИ
+       ========================================================= */
     function renderSurveyForm() {
       const root = document.getElementById('app');
       const active = getActiveQuestions();
 
       if (active.length === 0) {
-        root.innerHTML = '<div class="card">На листе настроек пока нет вопросов.</div>';
+        root.innerHTML = buildTopModeBarHtml() + '<div class="card">На листе настроек пока нет вопросов.</div>';
         return;
       }
 
+      // Экран предварительного просмотра (ответы на новой строке + отступ между блоками)
       if (state.currentIndex >= active.length) {
         state.currentIndex = active.length;
         const currency = getSelectedCurrency(active);
-        let itemsHtml = '';
+        let blocksHtml = '';
 
         active.forEach(q => {
           if (isCurrencyQuestion(q.title) && currency) return;
@@ -392,15 +598,21 @@
               val = a.displayValue;
             }
           }
-          itemsHtml += `<div class="preview-item"><div class="preview-q">${escapeHtml(q.title)}</div><div class="preview-a">${escapeHtml(val)}</div></div>`;
+          blocksHtml += `
+            <div class="qa-block">
+              <div class="qa-q">▪️ ${escapeHtml(q.title)}</div>
+              <div class="qa-a">${escapeHtml(val)}</div>
+            </div>
+          `;
         });
 
         root.innerHTML = `
+          ${buildTopModeBarHtml()}
           <div class="card">
             <div class="step-badge">Предварительный просмотр</div>
             <div class="user-line">Отправитель: ${escapeHtml(state.userName)}</div>
-            <h2 class="q-title">Проверьте служебную записку перед публикацией в чат</h2>
-            ${itemsHtml}
+            <h2 class="q-title" style="margin-bottom:14px;">Проверьте служебную записку перед отправкой</h2>
+            ${blocksHtml}
             <div id="errBox" class="err-msg"></div>
           </div>
           <div class="nav-bar">
@@ -430,15 +642,17 @@
         const eM = (saved && saved.eM !== undefined) ? saved.eM : nowM;
         const eY = (saved && saved.eY !== undefined) ? saved.eY : NOW_YEAR;
 
-        inputHtml = buildWheelBlockHtml('start', q.dateMode === 'month_year_range' ? 'Период С (Начало)' : 'Выберите месяц и год', sM, sY);
+        inputHtml = buildWheelBlockHtml('start', q.dateMode === 'month_year_range' ? 'Месяц и год НАЧАЛА' : 'Выберите месяц и год', sM, sY);
         if (q.dateMode === 'month_year_range') {
-          inputHtml += buildWheelBlockHtml('end', 'Период ПО (Конец)', eM, eY);
+          inputHtml += buildWheelBlockHtml('end', 'Месяц и год ОКОНЧАНИЯ', eM, eY);
+          inputHtml += `<div class="period-summary" id="periodSummaryBox"></div>`;
         }
 
         afterRenderInit = function() {
-          initWheelPicker('start', sM, YEARS_LIST.indexOf(sY) !== -1 ? YEARS_LIST.indexOf(sY) : 2);
-          if (q.dateMode === 'month_year_range') {
-            initWheelPicker('end', eM, YEARS_LIST.indexOf(eY) !== -1 ? YEARS_LIST.indexOf(eY) : 2);
+          const isRange = (q.dateMode === 'month_year_range');
+          initWheelPicker('start', sM, YEARS_LIST.indexOf(sY) !== -1 ? YEARS_LIST.indexOf(sY) : 2, isRange);
+          if (isRange) {
+            initWheelPicker('end', eM, YEARS_LIST.indexOf(eY) !== -1 ? YEARS_LIST.indexOf(eY) : 2, isRange);
           }
         };
       } else if (q.dateMode === 'range') {
@@ -489,6 +703,7 @@
       }
 
       root.innerHTML = `
+        ${buildTopModeBarHtml()}
         <div class="progress-wrap"><div class="progress-bar" style="width:${pct}%"></div></div>
         <div class="card">
           <div class="step-badge">Шаг ${stepNum} из ${active.length} ${q.optional ? '• Необязательный' : ''}</div>
@@ -538,7 +753,15 @@
       if (el) el.scrollTo({ top: idx * 44, behavior: 'smooth' });
     }
 
-    function initWheelPicker(prefix, initM, initYIdx) {
+    function updatePeriodSummaryPreview() {
+      const box = document.getElementById('periodSummaryBox');
+      if (!box) return;
+      const sM = wheelState.start.m, sY = YEARS_LIST[wheelState.start.yIdx];
+      const eM = wheelState.end.m, eY = YEARS_LIST[wheelState.end.yIdx];
+      box.innerHTML = '<b>В служебку попадет:</b><br>' + escapeHtml(expandMonthYearRange(sM, sY, eM, eY));
+    }
+
+    function initWheelPicker(prefix, initM, initYIdx, isRange) {
       wheelState[prefix] = { m: initM, yIdx: initYIdx };
       const mEl = document.getElementById('wheel_' + prefix + '_m');
       const yEl = document.getElementById('wheel_' + prefix + '_y');
@@ -557,6 +780,7 @@
         yEl.querySelectorAll('.wheel-item').forEach((li, i) => li.classList.toggle('active', i === yIdx));
         const lbl = document.getElementById('lbl_' + prefix);
         if (lbl) lbl.textContent = MONTHS_RU[mIdx] + ' ' + YEARS_LIST[yIdx];
+        if (isRange) updatePeriodSummaryPreview();
       }
 
       mEl.addEventListener('scroll', updateActiveAppearance, { passive: true });
@@ -595,7 +819,7 @@
         const q = active[state.currentIndex];
         state.answers[q.id] = {
           title: q.title,
-          displayValue: '📎 ' + file.name,
+          displayValue: file.name,
           sheetValue: file.name,
           isNumeric: false,
           file: { name: file.name, mimeType: file.type || 'application/octet-stream', base64: base64 }
@@ -613,9 +837,18 @@
       if (q.dateMode === 'month_year_range') {
         const sM = wheelState.start.m, sY = YEARS_LIST[wheelState.start.yIdx];
         const eM = wheelState.end.m, eY = YEARS_LIST[wheelState.end.yIdx];
-        if (eY * 12 + eM < sY * 12 + sM) { showError('Период окончания не может быть раньше периода начала.'); return; }
-        const full = `${MONTHS_RU[sM]} ${sY} - ${MONTHS_RU[eM]} ${eY}`;
-        state.answers[q.id] = { title: q.title, displayValue: full, sheetValue: full, isNumeric: false, sM, sY, eM, eY };
+        if (eY * 12 + eM < sY * 12 + sM) {
+          showError('Период окончания не может быть раньше периода начала.');
+          return;
+        }
+        const expandedMonths = expandMonthYearRange(sM, sY, eM, eY);
+        state.answers[q.id] = {
+          title: q.title,
+          displayValue: expandedMonths,
+          sheetValue: expandedMonths,
+          isNumeric: false,
+          sM, sY, eM, eY
+        };
       } else if (q.dateMode === 'month_year_single') {
         const sM = wheelState.start.m, sY = YEARS_LIST[wheelState.start.yIdx];
         const full = `${MONTHS_RU[sM]} ${sY}`;
@@ -697,7 +930,7 @@
         document.getElementById('app').innerHTML = `
           <div class="center-box">
             <h2 style="margin-bottom:8px;">✅ Служебка № ${escapeHtml(res.memoNumber)} отправлена!</h2>
-            <p style="color:var(--hint);">Она опубликована в чате для согласования руководителем.</p>
+            <p style="color:var(--hint);">Опубликована в чате и записана в таблицу.</p>
           </div>
         `;
         setTimeout(function() { if (tg) tg.close(); }, 1200);
@@ -728,16 +961,23 @@
           document.getElementById('app').innerHTML = `<div class="card" style="color:var(--danger);font-weight:600;">${escapeHtml(res ? res.error : 'Ошибка загрузки')}</div>`;
           return;
         }
+
         state.mode = res.mode || 'form';
         state.chatId = res.chatId;
         state.userName = res.userName;
-        state.isApprover = Boolean(res.isApprover);
-        if (state.mode === 'approve') {
-          state.memos = res.memos || [];
-          state.focusMemo = res.focusMemo || '';
-        } else {
-          state.flow = res.flow || [];
+        state.permissions = res.permissions || { isApprover: false, canRequestAccounting: false, canPayCash: false };
+        state.flow = res.flow || [];
+        state.memos = res.memos || [];
+        state.memosLoaded = (state.mode === 'approve') || state.memos.length > 0;
+        state.focusMemo = res.focusMemo || '';
+
+        // Подбираем удобную стартовую вкладку в режиме списков по правам пользователя
+        if (state.mode === 'approve' && !state.focusMemo) {
+          if (state.permissions.isApprover) state.listTab = 'pending';
+          else if (state.permissions.canRequestAccounting) state.listTab = 'invoice';
+          else if (state.permissions.canPayCash) state.listTab = 'cash';
         }
+
         render();
       } catch (err) {
         document.getElementById('app').innerHTML = `<div class="card" style="color:var(--danger);">Ошибка связи со скриптом: ${escapeHtml(err.message || err)}</div>`;
